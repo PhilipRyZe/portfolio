@@ -649,9 +649,7 @@ section p + p {
 
 .discord-card {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 1rem;
     padding: 1rem 1.25rem;
     background-color: var(--bg);
@@ -660,9 +658,83 @@ section p + p {
     transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
+.discord-kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.discord-links {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+}
+
+.discord-avatar {
+    position: relative;
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--line);
+    color: var(--ink-soft);
+    font-size: 1.5rem;
+}
+
+.discord-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.discord-avatar img[hidden] {
+    display: none;
+}
+
 .discord-info {
     display: flex;
     flex-direction: column;
+}
+
+.discord-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.discord-stats[hidden] {
+    display: none;
+}
+
+.discord-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.discord-stat-wert {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.discord-stat-label {
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .discord-name {

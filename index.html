@@ -457,11 +457,20 @@
     <section id="discord" hidden>
         <h2>Discord</h2>
         <div class="discord-card">
-            <div class="discord-info">
-                <span class="discord-name" id="discord-name">Discord-Server</span>
-                <span class="discord-status"><span class="discord-punkt" aria-hidden="true"></span><b id="discord-online">–</b> online</span>
+            <div class="discord-kopf">
+                <div class="discord-links">
+                    <div class="discord-avatar" aria-hidden="true">
+                        <i class="fa-brands fa-discord"></i>
+                        <img id="discord-icon" alt="" hidden>
+                    </div>
+                    <div class="discord-info">
+                        <span class="discord-name" id="discord-name">Discord-Server</span>
+                        <span class="discord-status"><span class="discord-punkt" aria-hidden="true"></span><b id="discord-online">–</b> online</span>
+                    </div>
+                </div>
+                <a class="discord-beitreten" id="discord-link" href="#" target="_blank" rel="noopener" hidden>Server beitreten</a>
             </div>
-            <a class="discord-beitreten" id="discord-link" href="#" target="_blank" rel="noopener" hidden>Server beitreten</a>
+            <div class="discord-stats" id="discord-stats" hidden></div>
         </div>
     </section>
 
@@ -1609,6 +1618,47 @@
       const elName = document.getElementById("discord-name");
       const elOnline = document.getElementById("discord-online");
       const elLink = document.getElementById("discord-link");
+      const elIcon = document.getElementById("discord-icon");
+      const elStats = document.getElementById("discord-stats");
+
+      const zahl = (n) => Number(n).toLocaleString("de-DE");
+
+      // Erstellungsdatum steckt in der Server-ID (Discord-Snowflake)
+      function gegruendet() {
+        try {
+          const ms = Number((BigInt(SERVER_ID) >> 22n) + 1420070400000n);
+          return new Date(ms).toLocaleDateString("de-DE", { month: "short", year: "numeric" });
+        } catch (e) { return null; }
+      }
+
+      function statsZeichnen(liste) {
+        elStats.textContent = "";
+        liste.filter(s => s.wert !== null && s.wert !== undefined && s.wert !== "").forEach(s => {
+          const box = document.createElement("div");
+          box.className = "discord-stat";
+          const w = document.createElement("span");
+          w.className = "discord-stat-wert";
+          w.textContent = s.wert;
+          const l = document.createElement("span");
+          l.className = "discord-stat-label";
+          l.textContent = s.label;
+          box.append(w, l);
+          elStats.appendChild(box);
+        });
+        elStats.hidden = elStats.children.length === 0;
+      }
+
+      // Zusatzinfos (Icon, Mitglieder, Boosts) kommen aus der Einladungs-API
+      async function einladungLaden(code) {
+        try {
+          const r = await fetch("https://discord.com/api/v10/invites/" + encodeURIComponent(code) + "?with_counts=true", { cache: "no-store" });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return await r.json();
+        } catch (fehler) {
+          console.warn("Discord-Einladung nicht verfügbar:", fehler);
+          return null;
+        }
+      }
 
       async function laden() {
         try {
@@ -1620,13 +1670,34 @@
           elOnline.textContent = Number(d.presence_count || 0).toLocaleString("de-DE");
 
           // Einladungslink nur übernehmen, wenn er wirklich zu Discord gehört
+          let code = null;
           if (typeof d.instant_invite === "string" && /^https:\/\/(discord\.com|discord\.gg)\//.test(d.instant_invite)) {
             elLink.href = d.instant_invite;
             elLink.hidden = false;
+            const m = d.instant_invite.match(/\/([A-Za-z0-9-]+)\/?$/);
+            code = m ? m[1] : null;
           } else {
             elLink.hidden = true;
           }
           abschnitt.hidden = false;
+
+          const kanaele = Array.isArray(d.channels) ? d.channels.length : null;
+          const imVoice = Array.isArray(d.members) ? d.members.filter(m => m.channel_id).length : null;
+          const inv = code ? await einladungLaden(code) : null;
+          const g = inv && inv.guild ? inv.guild : null;
+
+          if (g && g.icon) {
+            elIcon.src = "https://cdn.discordapp.com/icons/" + SERVER_ID + "/" + g.icon + ".png?size=128";
+            elIcon.onload = () => { elIcon.hidden = false; };
+          }
+
+          statsZeichnen([
+            { label: "Mitglieder", wert: inv && inv.approximate_member_count != null ? zahl(inv.approximate_member_count) : null },
+            { label: "Im Voice",   wert: imVoice !== null ? zahl(imVoice) : null },
+            { label: "Kanäle",     wert: kanaele !== null ? zahl(kanaele) : null },
+            { label: "Boosts",     wert: g && g.premium_subscription_count != null ? zahl(g.premium_subscription_count) : null },
+            { label: "Gegründet",  wert: gegruendet() }
+          ]);
         } catch (fehler) {
           console.warn("Discord-Widget nicht verfügbar:", fehler);
         }
