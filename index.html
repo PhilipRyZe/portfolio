@@ -454,6 +454,17 @@
         </div>
     </section>
 
+    <section id="discord" hidden>
+        <h2>Discord</h2>
+        <div class="discord-card">
+            <div class="discord-info">
+                <span class="discord-name" id="discord-name">Discord-Server</span>
+                <span class="discord-status"><span class="discord-punkt" aria-hidden="true"></span><b id="discord-online">–</b> online</span>
+            </div>
+            <a class="discord-beitreten" id="discord-link" href="#" target="_blank" rel="noopener" hidden>Server beitreten</a>
+        </div>
+    </section>
+
     <section id="comments-section">
         <h2>Kommentare</h2>
 
@@ -1585,6 +1596,44 @@
 
       ladeStats();
       verbinden();
+    })();
+    </script>
+
+    <!-- Discord-Status-Widget -->
+    <script>
+    (() => {
+      // Server-ID: Discord > Rechtsklick auf das Server-Icon > "Server-ID kopieren"
+      const SERVER_ID = "603276427198201886";
+
+      const abschnitt = document.getElementById("discord");
+      const elName = document.getElementById("discord-name");
+      const elOnline = document.getElementById("discord-online");
+      const elLink = document.getElementById("discord-link");
+
+      async function laden() {
+        try {
+          const antwort = await fetch("https://discord.com/api/guilds/" + SERVER_ID + "/widget.json", { cache: "no-store" });
+          if (!antwort.ok) throw new Error("HTTP " + antwort.status);
+          const d = await antwort.json();
+
+          elName.textContent = d.name || "Discord-Server";
+          elOnline.textContent = Number(d.presence_count || 0).toLocaleString("de-DE");
+
+          // Einladungslink nur übernehmen, wenn er wirklich zu Discord gehört
+          if (typeof d.instant_invite === "string" && /^https:\/\/(discord\.com|discord\.gg)\//.test(d.instant_invite)) {
+            elLink.href = d.instant_invite;
+            elLink.hidden = false;
+          } else {
+            elLink.hidden = true;
+          }
+          abschnitt.hidden = false;
+        } catch (fehler) {
+          console.warn("Discord-Widget nicht verfügbar:", fehler);
+        }
+      }
+
+      laden();
+      setInterval(() => { if (!document.hidden) laden(); }, 120000);
     })();
     </script>
 
