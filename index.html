@@ -88,6 +88,16 @@
         </div>
           
         
+        <!-- Besucherzähler (oben links) -->
+        <div class="besucher" id="besucher" hidden>
+            <span class="besucher-punkt" aria-hidden="true"></span>
+            <span><b id="bz-live">–</b> online</span>
+            <span class="besucher-trenner" aria-hidden="true"></span>
+            <span><b id="bz-heute">–</b> heute</span>
+            <span class="besucher-trenner besucher-gesamt" aria-hidden="true"></span>
+            <span class="besucher-gesamt"><b id="bz-total">–</b> gesamt</span>
+        </div>
+
         <div class="header-icons">
             <a href="#" id="close-icon" class="header-icon" data-tip="Schließen" aria-label="Schließen">
                 <i class="fa-solid fa-xmark"></i>
@@ -392,9 +402,6 @@
             </a>
             <a href="https://converter.pjanssen.cc/" class="project" id="project-converter">
                 Converter
-            </a>
-            <a href="https://schach.pjanssen.cc/" class="project" id="project-chess">
-                Schach
             </a>
         </div>
     </section>
@@ -1506,5 +1513,74 @@
               
 
     
+    <!-- Besucherzähler: Heute / Gesamt / Live -->
+    <script>
+    (() => {
+      const API = "https://zaehler.pjanssen.cc";
+      const WS_URL = "wss://zaehler.pjanssen.cc/live";
+
+      const box = document.getElementById("besucher");
+      const elLive = document.getElementById("bz-live");
+      const elHeute = document.getElementById("bz-heute");
+      const elTotal = document.getElementById("bz-total");
+      const zahl = (n) => Number(n).toLocaleString("de-DE");
+
+      function zeigeStats(d) {
+        if (d.heute !== undefined) elHeute.textContent = zahl(d.heute);
+        if (d.total !== undefined) elTotal.textContent = zahl(d.total);
+        if (d.live !== undefined) elLive.textContent = zahl(d.live);
+        box.hidden = false;
+      }
+
+      // Pro Browser und Tag nur einmal zählen
+      async function ladeStats() {
+        const heute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+        let schonGezaehlt = false;
+        try { schonGezaehlt = localStorage.getItem("besuch-gezaehlt") === heute; } catch {}
+
+        try {
+          const antwort = schonGezaehlt
+            ? await fetch(API + "/stats")
+            : await fetch(API + "/hit", { method: "POST" });
+          if (!antwort.ok) throw new Error("HTTP " + antwort.status);
+          zeigeStats(await antwort.json());
+          if (!schonGezaehlt) {
+            try { localStorage.setItem("besuch-gezaehlt", heute); } catch {}
+          }
+        } catch (fehler) {
+          console.warn("Besucherzähler nicht erreichbar:", fehler);
+        }
+      }
+
+      // Live-Zahl über WebSocket, verbindet sich bei Abbruch automatisch neu
+      let wartezeit = 3000;
+      function verbinden() {
+        const ws = new WebSocket(WS_URL);
+        let ping;
+
+        ws.addEventListener("open", () => {
+          wartezeit = 3000;
+          ping = setInterval(() => {
+            if (ws.readyState === 1) ws.send("ping");
+          }, 45000);
+        });
+
+        ws.addEventListener("message", (e) => {
+          if (e.data === "pong") return;
+          try { zeigeStats(JSON.parse(e.data)); } catch {}
+        });
+
+        ws.addEventListener("close", () => {
+          clearInterval(ping);
+          setTimeout(verbinden, wartezeit);
+          wartezeit = Math.min(wartezeit * 2, 30000);
+        });
+      }
+
+      ladeStats();
+      verbinden();
+    })();
+    </script>
+
 </body>
 </html>
