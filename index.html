@@ -1621,6 +1621,18 @@
       // Leer lassen = es wird nur das aktuell gespielte Spiel angezeigt.
       const STATS_URL = "https://discord-spiele.philipjanssen.workers.dev";
 
+      // Diese Mitglieder (z. B. Bots) und "Spiele" werden bei "Gerade gespielt" nicht mitgezählt (Groß-/Kleinschreibung egal).
+      const IGNORIERTE_NAMEN = [
+        "Dank Memer",
+        "GamesROB",
+        "MEE6",
+        "Rythm",
+        "VALORANT LABS",
+      ].map(n => n.toLowerCase());
+      const IGNORIERTE_SPIELE = [
+        // "stop it. Get some help -",
+      ].map(n => n.toLowerCase());
+
       const abschnitt = document.getElementById("discord");
       const elName = document.getElementById("discord-name");
       const elOnline = document.getElementById("discord-online");
@@ -1709,8 +1721,9 @@
           // Beliebtestes Spiel unter den Mitgliedern, die gerade etwas spielen
           const spiele = {};
           (d.members || []).forEach(m => {
+            if (IGNORIERTE_NAMEN.includes(String(m.username || "").toLowerCase())) return;
             const n = m.game && typeof m.game.name === "string" ? m.game.name.trim() : "";
-            if (n) spiele[n] = (spiele[n] || 0) + 1;
+            if (n && !IGNORIERTE_SPIELE.includes(n.toLowerCase())) spiele[n] = (spiele[n] || 0) + 1;
           });
           const top = Object.entries(spiele).sort((a, b) => b[1] - a[1])[0] || null;
 
