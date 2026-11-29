@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>Datenschutz – Philip Janßen</title>
+  <link rel="icon" href="Logo_PJ.png">
+  <link rel="stylesheet" href="portfolio.css?v=9">
+</head>
+<body>
+  <script>try { if (localStorage.getItem('darkmode') === 'true') document.body.classList.add('dark-mode'); } catch (e) {}</script>
+  <main class="legal-page">
+    <a class="legal-back" href="index.html">← Zurück zum Portfolio</a>
+    <h1>Datenschutzerklärung</h1>
+  <p class="legal-stand"><strong>Stand: 30. November 2026</strong></p>
+
+  <section>
+    <h2>1. Verantwortlicher</h2>
+    <p>
+      Philip Janßen<br>
+      Donaustraße 25<br>
+      26180 Rastede<br>
+      E-Mail: <a href="mailto:philipjanssen@web.de">philipjanssen@web.de</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Hosting und Server-Protokolle</h2>
+    <p>Beim Aufruf der Website verarbeitet der Hosting-Anbieter (Cloudflare Pages / Cloudflare, Inc.) technisch erforderliche Verbindungsdaten (insbesondere IP-Adresse, Zeitpunkt, angeforderte Ressource sowie Angaben zu Browser und Betriebssystem), um die Website auszuliefern und Angriffe bzw. Störungen abzuwehren. Der Quellcode des Projekts wird über GitHub verwaltet. Die Speicherdauer der Server-Protokolle richtet sich nach den Sicherheits- und Systemvorgaben des Hosting-Anbieters.</p>
+  </section>
+
+  <section>
+    <h2>3. Cloudflare-Worker und eigene API-Schnittstellen</h2>
+    <p>Die Website kommuniziert mit den folgenden eigenen Subdomains bzw. API-Endpunkten auf Basis von Cloudflare Workers: <code>likes.pjanssen.cc</code>, <code>comments.pjanssen.cc</code>, <code>zaehler.pjanssen.cc</code> und <code>discord-spiele.philipjanssen.workers.dev</code>. Beim Aufruf dieser Dienste werden technisch notwendige Verbindungsdaten (einschließlich der IP-Adresse) an Cloudflare übermittelt, um die Anfrage auszuführen und die Infrastruktur vor Missbrauch zu schützen.</p>
+  </section>
+
+  <section>
+    <h2>4. Besucherzähler</h2>
+    <p>Beim Aufruf der Portfolio-Seite wird der Besucherzähler unter <code>zaehler.pjanssen.cc</code> kontaktiert. Dabei wird je nach lokal gespeichertem Tagesstatus ein Zählaufruf an den Worker gesendet oder der aktuelle Zählerstand abgerufen. Im Browser wird im <code>localStorage</code> unter dem Schlüssel <code>besuch-gezaehlt</code> das Datum des letzten Zählaufrufs gespeichert, damit derselbe Browser grundsätzlich nur einmal pro Kalendertag gezählt wird.</p>
+    <p>Der Cloudflare-Worker speichert in einem Durable Object die Gesamtzahl sowie die Tageszahl für das jeweilige Datum. Die Live-Anzeige zählt aktive WebSocket-Verbindungen und stellt keine Identifikation einzelner Personen dar. Der Worker selbst speichert keine IP-Adressen in seinem Durable-Object-Speicher. Unabhängig davon verarbeitet Cloudflare als Infrastruktur-Anbieter technisch notwendige Verbindungsdaten.</p>
+  </section>
+
+  <section>
+    <h2>5. Likes</h2>
+    <p>Beim Laden und Betätigen der Like-Funktion wird <code>likes.pjanssen.cc</code> aufgerufen. Der Worker liest den von Cloudflare bereitgestellten IP-Header, bildet daraus serverseitig einen SHA-256-Hash und verwendet diesen Hash, um Mehrfach-Likes zu begrenzen. Die rohe IP-Adresse wird nicht im KV-Speicher abgelegt; es wird ausschließlich der kryptografische Hash als Besucherkennung gespeichert, bis dieser manuell oder turnusmäßig bereinigt wird.</p>
+  </section>
+
+  <section>
+    <h2>6. Kommentare</h2>
+    <p>Beim Abrufen der Kommentare werden gespeicherte Beiträge von <code>comments.pjanssen.cc</code> geladen. Beim Absenden eines Kommentars werden der eingegebene Name (oder „Anonym“), der Kommentartext und ein Zeitstempel an diesen Dienst übertragen und gespeichert. Der Speicherbestand ist technisch auf die letzten 200 Kommentare begrenzt; ältere Einträge werden automatisch überschrieben. Bitte veröffentliche keine sensiblen oder vertraulichen Informationen in Kommentaren, da diese öffentlich sichtbar sind.</p>
+  </section>
+
+  <section>
+    <h2>7. Discord-Status und externe Discord-Dienste</h2>
+    <p>Die Portfolio-Seite fragt automatisch öffentliche Discord-Schnittstellen unter <code>discord.com</code> ab. Bei Verfügbarkeit werden außerdem Informationen und ein Server-Icon von <code>cdn.discordapp.com</code> geladen. Hierbei wird eine Verbindung zu Discord hergestellt und deine IP-Adresse an Discord übermittelt. Die Discord-Statistik wird zusätzlich über einen Cloudflare-Worker geladen. Weitere Informationen findest du in der Datenschutzerklärung von Discord.</p>
+  </section>
+
+  <section>
+    <h2>8. Externe Ressourcen (CDN)</h2>
+    <p>Die Website lädt Icons (Font Awesome) über <code>cdnjs.cloudflare.com</code> sowie die Confetti-Bibliothek über <code>cdn.jsdelivr.net</code>. Beim Laden dieser Dateien wird eine Verbindung zu den jeweiligen CDN-Anbietern hergestellt, wobei insbesondere deine IP-Adresse und Browserinformationen übertragen werden. Die verwendete Schriftart „Manrope“ wird dagegen lokal von dieser Website geladen, sodass hierbei keine Verbindung zu Drittanbietern entsteht.</p>
+  </section>
+
+  <section>
+    <h2>9. Externe Links zu anderen Websites</h2>
+    <p>Das Portfolio enthält Links zu externen Websites und Diensten (darunter eigene Projekt-Websites, soziale Netzwerke und Discord). Ein gewöhnlicher HTML-Link überträgt beim bloßen Aufruf dieser Seite noch keine Daten an die Zielseite. Erst wenn du einen solchen Link anklickst, wird eine Verbindung hergestellt und der jeweilige Anbieter erhält deine IP-Adresse sowie technische Zugriffsdaten. Ab diesem Zeitpunkt ist der Betreiber der verlinkten Seite für die Datenverarbeitung verantwortlich.</p>
+  </section>
+
+  <section>
+    <h2>10. Lokaler Speicher im Browser (Local Storage)</h2>
+    <p>Die Website verwendet den <code>localStorage</code> deines Browsers, um Komfortfunktionen wie die Dark-Mode-Einstellung, den Snake-Highscore und den Tagesstatus des Besucherzählers auf deinem Endgerät zu speichern. Diese Daten werden nicht automatisch an den Websitebetreiber übertragen. Du kannst diese Einträge jederzeit über die Einstellungen deines Browsers löschen. Die Speicherung erfolgt gemäß § 25 Abs. 2 Nr. 2 TDDDG, da sie für die bereitgestellten Funktionen technisch erforderlich ist.</p>
+  </section>
+
+  <section>
+    <h2>11. Rechtsgrundlagen der Verarbeitung</h2>
+    <p>Soweit technisch erforderliche Verbindungsdaten zur Auslieferung, Sicherheit und Missbrauchsabwehr (inkl. Besucherzähler, Like-Schutz und CDNs) verarbeitet werden, erfolgt dies auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Betrieb der Website). Die Verarbeitung von Daten im Rahmen der Kommentarfunktion erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO zur Bereitstellung der von dir aktiv genutzten Funktion.</p>
+  </section>
+
+  <section>
+    <h2>12. Weitergabe und Drittlandübermittlungen</h2>
+    <p>Durch die Einbindung von Cloud- und CDN-Infrastrukturen (z. B. Cloudflare, jsDelivr, Discord) kann eine Datenverarbeitung auch auf Servern außerhalb des Europäischen Wirtschaftsraums (insbesondere in den USA) stattfinden. Für US-Anbieter, die unter dem EU-U.S. Data Privacy Framework zertifiziert sind, besteht ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO.</p>
+  </section>
+
+  <section>
+    <h2>13. Deine Rechte als betroffene Person</h2>
+    <p>Du hast im Rahmen der gesetzlichen Voraussetzungen jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Zudem besteht ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO). Die für Niedersachsen zuständige Aufsichtsbehörde ist der Landesbeauftragte für den Datenschutz Niedersachsen (Prinzenstraße 5, 30159 Hannover).</p>
+  </section>
+
+  <section>
+    <h2>14. Änderungen dieser Datenschutzerklärung</h2>
+    <p>Diese Datenschutzerklärung wird angepasst, wenn sich die eingesetzten Dienste, technischen Schnittstellen oder rechtlichen Rahmenbedingungen ändern.</p>
+  </section>
+  </main>
+  <footer class="site-footer"><span>© <span id="footer-year"></span> Philip Janßen</span><nav aria-label="Rechtliche Informationen"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></footer>
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
