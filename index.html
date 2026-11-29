@@ -1614,6 +1614,10 @@
       // Server-ID: Discord > Rechtsklick auf das Server-Icon > "Server-ID kopieren"
       const SERVER_ID = "603276427198201886";
 
+      // Adresse deines Cloudflare Workers (siehe worker.js), z. B. "https://discord-spiele.DEIN-NAME.workers.dev"
+      // Leer lassen = es wird nur das aktuell gespielte Spiel angezeigt.
+      const STATS_URL = "discord-spiele.philipjanssen.workers.dev";
+
       const abschnitt = document.getElementById("discord");
       const elName = document.getElementById("discord-name");
       const elOnline = document.getElementById("discord-online");
@@ -1646,6 +1650,20 @@
           elStats.appendChild(box);
         });
         elStats.hidden = elStats.children.length === 0;
+      }
+
+      // Beliebtestes Spiel der letzten Tage (vom Cloudflare Worker)
+      async function wochenspiel() {
+        try {
+          const r = await fetch(STATS_URL);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const j = await r.json();
+          const name = j && j.top && j.top[0] && j.top[0].name;
+          return typeof name === "string" && j.messungen >= 1 ? name : null;
+        } catch (fehler) {
+          console.warn("Spiele-Statistik nicht verfügbar:", fehler);
+          return null;
+        }
       }
 
       // Zusatzinfos (Icon, Mitglieder, Boosts) kommen aus der Einladungs-API
@@ -1701,13 +1719,16 @@
             elIcon.onload = () => { elIcon.hidden = false; };
           }
 
+          const woche = STATS_URL ? await wochenspiel() : null;
+
           statsZeichnen([
             { label: "Mitglieder", wert: inv && inv.approximate_member_count != null ? zahl(inv.approximate_member_count) : null },
             { label: "Im Voice",   wert: imVoice !== null ? zahl(imVoice) : null },
             { label: "Kanäle",     wert: kanaele !== null ? zahl(kanaele) : null },
             { label: "Boosts",     wert: g && g.premium_subscription_count != null ? zahl(g.premium_subscription_count) : null },
             { label: "Gegründet",  wert: gegruendet() },
-            { label: top ? "Gerade gespielt · " + top[1] + "×" : "", wert: top ? top[0] : null }
+            { label: top ? "Gerade gespielt · " + top[1] + "×" : "", wert: top ? top[0] : null },
+            { label: "Beliebt · 7 Tage", wert: woche }
           ]);
         } catch (fehler) {
           console.warn("Discord-Widget nicht verfügbar:", fehler);
