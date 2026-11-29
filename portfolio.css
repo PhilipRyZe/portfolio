@@ -552,11 +552,21 @@ section p + p {
 
 /* Meine Arbeit: gleiche Kacheln wie vorher, aber sie brechen jetzt um statt
    über den Rand zu laufen */
+/* Raster für die Kacheln: immer gleichmäßig aufgeteilt (bei 8 Kacheln: 2x4, 4x2 oder 8x1).
+   Kommen Kacheln dazu oder fallen weg, hier die Spaltenzahlen anpassen. */
 .projects {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     margin-top: 0.25rem;
+}
+
+@media (min-width: 640px) {
+    .projects { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1700px) {
+    .projects { grid-template-columns: repeat(8, 1fr); }
 }
 
 .project {
