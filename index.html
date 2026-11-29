@@ -7,7 +7,7 @@
         Philip Janßen - Portfolio
     </title>
     <link rel="icon" href="Logo_PJ.png" />
-    <link rel="stylesheet" type="text/css" href="portfolio.css?v=2">
+    <link rel="stylesheet" type="text/css" href="portfolio.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.0/dist/confetti.browser.min.js"></script>
 </head>
@@ -1684,6 +1684,15 @@
           const kanaele = Array.isArray(d.channels) ? d.channels.length : null;
           const imVoice = Array.isArray(d.members) ? d.members.filter(m => m.channel_id).length : null;
           console.log("Discord-Widget:", { online: d.presence_count, mitglieder: (d.members || []).length, imVoice, voiceMitglieder: (d.members || []).filter(m => m.channel_id) });
+
+          // Beliebtestes Spiel unter den Mitgliedern, die gerade etwas spielen
+          const spiele = {};
+          (d.members || []).forEach(m => {
+            const n = m.game && typeof m.game.name === "string" ? m.game.name.trim() : "";
+            if (n) spiele[n] = (spiele[n] || 0) + 1;
+          });
+          const top = Object.entries(spiele).sort((a, b) => b[1] - a[1])[0] || null;
+
           const inv = code ? await einladungLaden(code) : null;
           const g = inv && inv.guild ? inv.guild : null;
 
@@ -1697,7 +1706,8 @@
             { label: "Im Voice",   wert: imVoice !== null ? zahl(imVoice) : null },
             { label: "Kanäle",     wert: kanaele !== null ? zahl(kanaele) : null },
             { label: "Boosts",     wert: g && g.premium_subscription_count != null ? zahl(g.premium_subscription_count) : null },
-            { label: "Gegründet",  wert: gegruendet() }
+            { label: "Gegründet",  wert: gegruendet() },
+            { label: top ? "Gerade gespielt · " + top[1] + "×" : "", wert: top ? top[0] : null }
           ]);
         } catch (fehler) {
           console.warn("Discord-Widget nicht verfügbar:", fehler);
