@@ -1662,7 +1662,7 @@
 
       async function laden() {
         try {
-          const antwort = await fetch("https://discord.com/api/guilds/" + SERVER_ID + "/widget.json", { cache: "no-store" });
+          const antwort = await fetch("https://discord.com/api/guilds/" + SERVER_ID + "/widget.json?t=" + Date.now(), { cache: "no-store" });
           if (!antwort.ok) throw new Error("HTTP " + antwort.status);
           const d = await antwort.json();
 
@@ -1683,6 +1683,7 @@
 
           const kanaele = Array.isArray(d.channels) ? d.channels.length : null;
           const imVoice = Array.isArray(d.members) ? d.members.filter(m => m.channel_id).length : null;
+          console.log("Discord-Widget:", { online: d.presence_count, mitglieder: (d.members || []).length, imVoice, voiceMitglieder: (d.members || []).filter(m => m.channel_id) });
           const inv = code ? await einladungLaden(code) : null;
           const g = inv && inv.guild ? inv.guild : null;
 
