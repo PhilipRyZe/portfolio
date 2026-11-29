@@ -7,7 +7,7 @@
         Philip Janßen - Portfolio
     </title>
     <link rel="icon" href="Logo_PJ.png" />
-    <link rel="stylesheet" type="text/css" href="portfolio.css?v=6">
+    <link rel="stylesheet" type="text/css" href="portfolio.css?v=8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.0/dist/confetti.browser.min.js"></script>
 </head>
@@ -121,10 +121,10 @@
                 <i class="fa-solid fa-lightbulb"></i>
             </a>
             <div id="lightbulb-popup" class="popup" style="display: none;">
-                <textarea readonly rows="1">Probiere mal die folgenden Tastenkombinationen:</textarea>
-                <textarea readonly rows="1">↑ ↑ ↓ ↓ ← → ← → b a</textarea>
-                <textarea readonly rows="1">matrix</textarea>
-                <textarea readonly rows="1">konfetti</textarea>
+                <p class="popup-hinweis">Probiere mal die folgenden Tastenkombinationen:</p>
+                <code class="popup-code">↑ ↑ ↓ ↓ ← → ← → b a</code>
+                <code class="popup-code">matrix</code>
+                <code class="popup-code">konfetti</code>
             </div>
             
         </div>
@@ -333,6 +333,8 @@
         <p>
             Neben der Arbeit bastel ich gerne mithilfe von KI an eigenen kleinen Projekten, wie diesem
             Portfolio oder weiteren Kleinigkeiten. Mehr dazu findest du unter „Meine KI-Projekte“.
+        </p>
+        <p>
             Hast du eine Idee, was ich als Nächstes bauen könnte? Schreib sie mir gern unten in die Kommentare!
         </p>
     </section>
@@ -1443,20 +1445,6 @@
                 });
             </script>
             
-            <script>
-                const textareas = document.querySelectorAll('#lightbulb-popup textarea');
-              
-                const texts = [
-                  'Probiere mal die folgenden Tastenkombinationen:',
-                  '↑ ↑ ↓ ↓ ← → ← → b a',
-                  'matrix',
-                  'konfetti'
-                ];
-              
-                textareas.forEach((ta, i) => {
-                  ta.value = texts[i];
-                });
-              </script>
               
               
               
