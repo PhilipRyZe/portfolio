@@ -363,22 +363,6 @@ header > p {
     font-weight: 700;
 }
 
-#lightning-popup {
-    width: 14rem;
-    text-align: center;
-}
-
-#lightning-popup p {
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    margin: 0 0 8px;
-}
-
-#lightning-popup i {
-    color: var(--accent);
-    font-size: 1.15rem;
-}
-
 /* Glühbirnen-Popup: die Textfelder sehen aus wie Text bzw. kleine Code-Zeilen */
 #lightbulb-popup {
     width: 19rem;
@@ -1038,81 +1022,6 @@ footer {
     font-size: 2rem;
     pointer-events: none;
     animation: emoji-fall 3s ease-out forwards;
-}
-
-/* Video-Popup */
-#meme-video-popup {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(8, 8, 10, 0.75);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-#meme-video-popup.visible {
-    opacity: 1;
-}
-
-.meme-video-inner {
-    position: relative;
-    width: min(94vw, 1100px);
-    max-height: 92vh;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 14px;
-    border-radius: 20px;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
-    transform: scale(0.94);
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-#meme-video-popup.visible .meme-video-inner {
-    transform: scale(1);
-}
-
-#meme-video {
-    display: block;
-    width: 100%;
-    max-height: calc(92vh - 28px);
-    border-radius: 12px;
-    background: #000;
-}
-
-#close-meme-video {
-    position: absolute;
-    top: -16px;
-    right: -16px;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    font-size: 1rem;
-    padding: 0;
-    border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-    transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
-}
-
-#close-meme-video:hover {
-    background: #ef4444;
-    border-color: #ef4444;
-    color: #fff;
-    transform: rotate(90deg);
-    filter: none;
 }
 
 

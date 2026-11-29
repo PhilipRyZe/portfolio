@@ -7,7 +7,7 @@
         Philip Janßen - Portfolio
     </title>
     <link rel="icon" href="Logo_PJ.png" />
-    <link rel="stylesheet" type="text/css" href="portfolio.css?v=4">
+    <link rel="stylesheet" type="text/css" href="portfolio.css?v=6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.0/dist/confetti.browser.min.js"></script>
 </head>
@@ -117,16 +117,6 @@
             <a href="#" id="link-icon" class="header-icon" data-tip="Link kopieren" aria-label="Link kopieren">
                 <i class="fa-solid fa-link"></i>
             </a>
-            <a href="#" id="film-icon" class="header-icon" data-tip="Video" aria-label="Video">
-                <i class="fa-solid fa-film"></i>
-            </a>
-            <a href="#" id="lightning-icon" class="header-icon" data-tip="?" aria-label="?">
-                <i class="fa-solid fa-bolt"></i>
-            </a>
-            <div id="lightning-popup" class="popup" style="display: none;">
-                <p>Ein leeres Feld... wow!</p>
-                <i class="fa-solid fa-spinner fa-spin-pulse"></i>
-            </div>
             <a href="#" id="lightbulb-icon" class="header-icon" data-tip="Infos" aria-label="Klicke für mehr Infos">
                 <i class="fa-solid fa-lightbulb"></i>
             </a>
@@ -143,15 +133,6 @@
             <i class="fa-solid fa-moon"></i> <span id="darkmode-label">Dark Mode</span>
         </button>
 
-        <div id="meme-video-popup" style="display: none;">
-            <div class="meme-video-inner">
-              <button id="close-meme-video">✖</button>
-              <video id="meme-video" controls>
-                <source src="Content_Warning.mp4" type="video/mp4">
-                Dein Browser unterstützt dieses Videoformat nicht.
-              </video>
-            </div>
-          </div>
           
           
 
@@ -277,37 +258,6 @@
 
     
 
-    <script>
-        const lightningIcon = document.getElementById('lightning-icon');
-        const lightningPopup = document.getElementById('lightning-popup');
-
-        // Klick-Event, um das Popup anzuzeigen
-        lightningIcon.addEventListener('click', function(event) {
-            event.preventDefault(); // Verhindert das Standardverhalten des Links
-
-            // Zeigt oder versteckt das Popup-Fenster
-            if (!lightningPopup.classList.contains('show')) {
-                lightningPopup.style.display = 'block';
-                requestAnimationFrame(() => lightningPopup.classList.add('show'));
-                markPopupOpen('lightning');
-            } else {
-                hideLightningPopup();
-            }
-        });
-
-        function hideLightningPopup() {
-            lightningPopup.classList.remove('show');
-            markPopupClosed('lightning');
-            setTimeout(() => { lightningPopup.style.display = 'none'; }, 180);
-        }
-
-        // Schließt das Popup, wenn außerhalb geklickt wird
-        window.addEventListener('click', function(event) {
-            if (!lightningPopup.contains(event.target) && !lightningIcon.contains(event.target)) {
-                hideLightningPopup();
-            }
-        });
-    </script>
 
 
     <script>
@@ -382,11 +332,12 @@
         </p>
         <p>
             Neben der Arbeit bastel ich gerne mithilfe von KI an eigenen kleinen Projekten, wie diesem
-            Portfolio oder meinem eigenen URL-Shortener – weitere Projekte folgen.
+            Portfolio oder weiteren Kleinigkeiten. Mehr dazu findest du unter „Meine KI-Projekte“.
+            Hast du eine Idee, was ich als Nächstes bauen könnte? Schreib sie mir gern unten in die Kommentare!
         </p>
     </section>
     <section id="work">
-        <h2>Meine Arbeit</h2>
+        <h2>Meine KI-Projekte</h2>
         <div class="projects">
             <a href="https://url-shortener.pjanssen.cc/" class="project" id="project-shortener">
                 URL Shortener
@@ -1507,40 +1458,6 @@
                 });
               </script>
               
-              <script>
-                const videoIcon = document.getElementById('film-icon');
-                const popup = document.getElementById('meme-video-popup');
-                const closeBtn = document.getElementById('close-meme-video');
-                const video = document.getElementById('meme-video');
-
-                function openMemeVideo(e) {
-                  e.preventDefault();
-                  popup.style.display = 'flex';
-                  requestAnimationFrame(() => popup.classList.add('visible'));
-                  markPopupOpen('video');
-                }
-
-                function closeMemeVideo() {
-                  popup.classList.remove('visible');
-                  video.pause();
-                  video.currentTime = 0;
-                  setTimeout(() => {
-                      popup.style.display = 'none';
-                      markPopupClosed('video');
-                  }, 200);
-                }
-
-                videoIcon.addEventListener('click', openMemeVideo);
-                closeBtn.addEventListener('click', closeMemeVideo);
-
-                popup.addEventListener('click', (e) => {
-                  if (e.target === popup) closeMemeVideo();
-                });
-
-                document.addEventListener('keydown', (e) => {
-                  if (e.key === 'Escape' && popup.style.display === 'flex') closeMemeVideo();
-                });
-              </script>
               
               
 
