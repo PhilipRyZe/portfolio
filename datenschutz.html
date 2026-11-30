@@ -84,9 +84,9 @@
   <section id="shortener">
     <h2>6. URL-Shortener (url-shortener.pjanssen.cc)</h2>
     <h3>Betrieb</h3>
-    <p>Die Seite und die zugehörige Schnittstelle (<code>url.pjanssen.cc</code>, ein Cloudflare Worker) laufen bei Cloudflare. Technisch erforderliche Verbindungsdaten verarbeitet Cloudflare wie unter Punkt 3 beschrieben.</p>
+    <p>Die Seite und die zugehörige Schnittstelle (<code>url.pjanssen.cc</code>, ein Cloudflare Worker) laufen bei Cloudflare. Der Worker selbst speichert keine IP-Adressen. Technisch erforderliche Verbindungsdaten verarbeitet Cloudflare wie unter Punkt 3 beschrieben.</p>
     <h3>Kürzen von Links</h3>
-    <p>Wenn du eine URL kürzt, wird sie an <code>url.pjanssen.cc</code> übertragen. Gespeichert werden die eingegebene Ziel-URL und der dazu erzeugte Kurzcode. Es gibt kein Konto und keine Namenseingabe. Die Daten bleiben gespeichert, solange der Kurzlink besteht.</p>
+    <p>Wenn du eine URL kürzt, wird sie an <code>url.pjanssen.cc</code> übertragen. Gespeichert werden die eingegebene Ziel-URL und der dazu zufällig erzeugte Kurzcode in einem Cloudflare-KV-Speicher. Es gibt kein Konto und keine Namenseingabe, und es werden keine IP-Adressen, Zeitstempel oder Klickzahlen gespeichert. Die Einträge werden nicht automatisch gelöscht, sondern bleiben gespeichert, bis der Betreiber sie löscht. Wenn ein Kurzlink gelöscht werden soll, schreibe mit dem Kurzlink an die oben genannte E-Mail-Adresse.</p>
     <p>Bitte gib keine URLs ein, die persönliche Daten, Zugangsdaten oder geheime Token enthalten, da jeder, der den Kurzlink kennt, zur Ziel-URL weitergeleitet wird.</p>
     <h3>Aufruf eines Kurzlinks</h3>
     <p>Beim Aufruf eines Kurzlinks wird deine Anfrage von Cloudflare verarbeitet und du wirst zur gespeicherten Ziel-URL weitergeleitet. Ab der Weiterleitung ist der Betreiber der Zielseite für die dortige Datenverarbeitung verantwortlich.</p>
