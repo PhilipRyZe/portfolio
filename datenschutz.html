@@ -34,6 +34,11 @@
       <li><a href="#shortener">URL-Shortener</a> (<code>url-shortener.pjanssen.cc</code>)</li>
       <li><a href="#umfragen">Umfrage-Tool</a> (<code>umfrage.pjanssen.cc</code>)</li>
       <li><a href="#bilder">Bild-Tools</a> (<code>bilder.pjanssen.cc</code>)</li>
+      <li><a href="#converter">Converter</a> (<code>converter.pjanssen.cc</code>)</li>
+      <li><a href="#qr">QR-Code-Generator</a> (<code>qr.pjanssen.cc</code>)</li>
+      <li><a href="#schach">Schach</a> (<code>schach.pjanssen.cc</code>)</li>
+      <li><a href="#speedtest">Speedtest</a> (<code>speedtest.pjanssen.cc</code>)</li>
+      <li><a href="#letterbox">Letterbox</a> (<code>letterbox.pjanssen.cc</code>)</li>
     </ul>
     <p>Die Abschnitte ab <a href="#rechtsgrundlagen">Rechtsgrundlagen</a> gelten für alle genannten Websites.</p>
   </section>
@@ -112,20 +117,75 @@
     <h3>Lokaler Speicher im Browser</h3>
     <p>Wenn du den Dark Mode umschaltest, wird deine Einstellung im <code>localStorage</code> deines Browsers unter dem Schlüssel <code>bilder-dark</code> gespeichert. Diese Daten werden nicht an den Betreiber übertragen und können jederzeit über die Browsereinstellungen gelöscht werden. Die Speicherung erfolgt gemäß § 25 Abs. 2 Nr. 2 TDDDG, da sie für die von dir gewählte Funktion technisch erforderlich ist.</p>
   </section>
+  <section id="converter">
+    <h2>9. Converter (converter.pjanssen.cc)</h2>
+    <h3>Betrieb</h3>
+    <p>Die Seite und die Schnittstelle laufen als Cloudflare Worker bei Cloudflare. Technisch erforderliche Verbindungsdaten verarbeitet Cloudflare wie unter Punkt 3 beschrieben.</p>
+    <h3>Umwandeln von Bildern</h3>
+    <p>Wenn du ein Bild umwandelst, wird es an den Worker übertragen, dort im Arbeitsspeicher in das gewählte Format umgewandelt und direkt an deinen Browser zurückgegeben. Das Bild und das Ergebnis werden nicht gespeichert, es gibt keinen Datei-, Datenbank- oder Protokollspeicher für Bildinhalte. Der Dateiname wird nur verwendet, um der umgewandelten Datei einen passenden Namen zu geben. Bitte beachte, dass Bilder personenbezogene Daten enthalten können (zum Beispiel Gesichter oder Metadaten). Die maximale Dateigröße beträgt 15 MB.</p>
+    <h3>Schriftarten (Google Fonts)</h3>
+    <p>Die Schriften „Fraunces“, „Inter“ und „Huninn“ werden beim Aufruf von Google Fonts (<code>fonts.googleapis.com</code> und <code>fonts.gstatic.com</code>, Google Ireland Limited bzw. Google LLC) geladen. Dabei wird eine Verbindung zu Google hergestellt und deine IP-Adresse sowie Browserinformationen werden an Google übermittelt. Weitere Informationen findest du in der Datenschutzerklärung von Google.</p>
+  </section>
+  <section id="qr">
+    <h2>10. QR-Code-Generator (qr.pjanssen.cc)</h2>
+    <h3>Verarbeitung deiner Eingaben</h3>
+    <p>Der QR-Code wird vollständig in deinem Browser erzeugt. Deine Eingaben (zum Beispiel Links, Texte, WLAN-Zugangsdaten oder Kontaktdaten) werden nicht an den Betreiber oder an Dritte übertragen und nicht gespeichert. Auf der Seite werden keine Cookies und keine Daten im Browser-Speicher abgelegt.</p>
+    <h3>Externe Ressourcen</h3>
+    <p>Die Bibliothek <code>qr-code-styling</code> wird über <code>cdn.jsdelivr.net</code> geladen. Dabei wird eine Verbindung zum CDN-Anbieter hergestellt und deine IP-Adresse sowie Browserinformationen werden übertragen.</p>
+    <h3>Schriftart (Google Fonts)</h3>
+    <p>Die Schriftart „Huninn“ wird beim Aufruf von Google Fonts (<code>fonts.googleapis.com</code> und <code>fonts.gstatic.com</code>, Google Ireland Limited bzw. Google LLC) geladen. Dabei wird deine IP-Adresse an Google übermittelt.</p>
+  </section>
+  <section id="schach">
+    <h2>11. Schach (schach.pjanssen.cc)</h2>
+    <h3>Betrieb und externe Ressourcen</h3>
+    <p>Die Seite wird über Cloudflare ausgeliefert. Die Schachregeln-Bibliothek <code>chess.js</code> wird über <code>cdnjs.cloudflare.com</code> geladen, die Schriften „Bricolage Grotesque“ und „DM Sans“ von Google Fonts (<code>fonts.googleapis.com</code> und <code>fonts.gstatic.com</code>). Dabei werden Verbindungen zu Cloudflare bzw. Google hergestellt und deine IP-Adresse sowie Browserinformationen übertragen.</p>
+    <h3>Online spielen</h3>
+    <p>Für Partien gegen eine andere Person baut dein Browser eine WebSocket-Verbindung zu einem Cloudflare Worker auf. Dabei werden ein Spielcode und der Spielmodus übertragen. Über diese Verbindung werden deine Züge sowie Aktionen wie Aufgeben, neues Spiel und Verlassen an deinen Gegner weitergereicht. Es werden keine Namen oder Konten abgefragt. Nach Angaben auf der Seite wird nichts gespeichert, eine Partie existiert nur, solange beide Spieler verbunden sind. Bitte gib den Spielcode nur an die Person weiter, mit der du spielen möchtest.</p>
+    <h3>Lokaler Speicher im Browser</h3>
+    <p>Wenn du das Design (Farbschema, Brett, Figuren) änderst, wird die Einstellung im <code>localStorage</code> deines Browsers unter dem Schlüssel <code>schach-design</code> gespeichert. Diese Daten werden nicht an den Betreiber übertragen und können jederzeit über die Browsereinstellungen gelöscht werden. Die Speicherung erfolgt gemäß § 25 Abs. 2 Nr. 2 TDDDG, da sie für die von dir gewählte Funktion technisch erforderlich ist.</p>
+  </section>
+  <section id="speedtest">
+    <h2>12. Speedtest (speedtest.pjanssen.cc)</h2>
+    <h3>Betrieb</h3>
+    <p>Die Seite und die Schnittstelle laufen als Cloudflare Worker bei Cloudflare. Die Schriftart „Manrope“ wird lokal von dieser Website geladen.</p>
+    <h3>Geschwindigkeitstest</h3>
+    <p>Beim Start des Tests lädt dein Browser Testdaten von Cloudflare-Servern (<code>speed.cloudflare.com</code>) herunter und sendet Testdaten dorthin. Dabei werden deine IP-Adresse sowie technische Verbindungsdaten an Cloudflare übermittelt. Cloudflare erhält die Ergebnisse nach dem Test für anonyme Statistiken. Je nach Anschluss kann der Test mehrere hundert Megabyte Daten verbrauchen. Die Messung startet nur, wenn du den Test aktiv startest.</p>
+    <h3>Anzeige der eigenen IP-Adresse</h3>
+    <p>Im Tab „Meine IP“ ruft die Seite die Schnittstelle <code>/api/ip</code> auf. Der Worker gibt deine IP-Adresse und die von Cloudflare daraus abgeleiteten Angaben (Provider, Netzwerknummer, geschätzter Ort, Region, Land, Zeitzone, Cloudflare-Standort, Protokoll und TLS-Version) an deinen Browser zurück. Diese Angaben werden nur angezeigt und nicht gespeichert.</p>
+    <h3>Lokaler Speicher im Browser</h3>
+    <p>Wenn du den Dark Mode umschaltest, wird deine Einstellung im <code>localStorage</code> deines Browsers unter dem Schlüssel <code>speedtest-dark</code> gespeichert. Diese Daten werden nicht an den Betreiber übertragen und können jederzeit über die Browsereinstellungen gelöscht werden (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+  </section>
+  <section id="letterbox">
+    <h2>13. Letterbox (letterbox.pjanssen.cc)</h2>
+    <h3>Betrieb</h3>
+    <p>Die Seite und die Schnittstelle laufen als Cloudflare Worker bei Cloudflare. Gespeichert werden Daten in einer Cloudflare-D1-Datenbank. Videos und Vorschaubilder der Edits liegen in einem Cloudflare-R2-Speicher und werden über <code>media.pjanssen.cc</code> ausgeliefert. Der Worker selbst speichert keine IP-Adressen.</p>
+    <h3>Besucherkennung</h3>
+    <p>Beim ersten Aufruf erzeugt dein Browser eine zufällige Kennung und speichert sie im <code>localStorage</code> unter dem Schlüssel <code>letterbox_visitor_id</code>. Diese Kennung wird bei Likes, Bewertungen und Kommentaren an den Server gesendet und dort zusammen mit der jeweiligen Aktion gespeichert. So können Mehrfach-Likes und Mehrfach-Bewertungen verhindert werden, und deine eigenen Likes und Bewertungen werden dir wieder angezeigt. Die Kennung ist nicht mit einem Namen oder Konto verknüpft. Du kannst sie jederzeit über die Browsereinstellungen löschen, dann wird beim nächsten Aufruf eine neue erzeugt. Die Speicherung erfolgt gemäß § 25 Abs. 2 Nr. 2 TDDDG, da sie für die von dir gewählten Funktionen technisch erforderlich ist.</p>
+    <h3>Likes und Bewertungen</h3>
+    <p>Gespeichert werden der jeweilige Eintrag, die Besucherkennung, bei Bewertungen die vergebene Note und der Zeitpunkt. Du kannst deinen Like und deine Bewertung selbst wieder entfernen.</p>
+    <h3>Kommentare</h3>
+    <p>Beim Absenden eines Kommentars werden der eingegebene Name (Pflichtfeld, bis 40 Zeichen), der Kommentartext (bis 1000 Zeichen), die Besucherkennung und ein Zeitstempel gespeichert. Name, Text und Datum sind für alle Besucher öffentlich sichtbar, die Besucherkennung wird nicht angezeigt. Die Kommentare bleiben gespeichert, bis der Betreiber sie löscht. Bitte veröffentliche keine sensiblen oder vertraulichen Informationen. Wenn du einen Kommentar löschen lassen möchtest, schreibe an die oben genannte E-Mail-Adresse.</p>
+    <h3>Cover-Bilder und Videos</h3>
+    <p>Cover-Bilder werden zum Teil von externen Servern geladen, auf die der Betreiber verweist. Dabei wird eine Verbindung zum jeweiligen Anbieter hergestellt und deine IP-Adresse übertragen. Videos (Edits) werden von <code>media.pjanssen.cc</code> abgespielt. Links zu TikTok sind normale Links und übertragen erst nach dem Anklicken Daten.</p>
+    <h3>Verwaltungsbereich</h3>
+    <p>Der Verwaltungsbereich ist nur für den Betreiber gedacht und wird über Cloudflare Access mit Anmeldung geschützt. Dabei verarbeitet Cloudflare die E-Mail-Adresse des Betreibers. Besucher sind davon nicht betroffen.</p>
+    <h3>Schriftarten (Google Fonts)</h3>
+    <p>Die Schriften „Fraunces“ und „Inter“ werden beim Aufruf von Google Fonts (<code>fonts.googleapis.com</code> und <code>fonts.gstatic.com</code>, Google Ireland Limited bzw. Google LLC) geladen. Dabei wird deine IP-Adresse an Google übermittelt.</p>
+  </section>
   <section id="rechtsgrundlagen">
-    <h2>9. Rechtsgrundlagen der Verarbeitung</h2>
-    <p>Soweit technisch erforderliche Verbindungsdaten zur Auslieferung, Sicherheit und Missbrauchsabwehr (inkl. Besucherzähler, Like-Schutz, Schutz vor Mehrfachabstimmung und CDNs) verarbeitet werden, erfolgt dies auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Betrieb der Websites). Die Verarbeitung von Daten im Rahmen der Kommentarfunktion, des Datei-Uploaders, des URL-Shorteners und der Umfragen erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO zur Bereitstellung der von dir aktiv genutzten Funktion. Das Laden des KI-Modells bei den Bild-Tools erfolgt auf derselben Grundlage, da es für die von dir ausgewählte Funktion erforderlich ist.</p>
+    <h2>14. Rechtsgrundlagen der Verarbeitung</h2>
+    <p>Soweit technisch erforderliche Verbindungsdaten zur Auslieferung, Sicherheit und Missbrauchsabwehr (inkl. Besucherzähler, Like-Schutz, Schutz vor Mehrfachabstimmung und CDNs) verarbeitet werden, erfolgt dies auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Betrieb der Websites). Die Verarbeitung von Daten im Rahmen der Kommentarfunktion, des Datei-Uploaders, des URL-Shorteners, der Umfragen, des Converters, des Online-Schachs, des Speedtests und der Letterbox (Besucherkennung, Likes, Bewertungen, Kommentare) erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO zur Bereitstellung der von dir aktiv genutzten Funktion. Das Laden des KI-Modells bei den Bild-Tools erfolgt auf derselben Grundlage, da es für die von dir ausgewählte Funktion erforderlich ist.</p>
   </section>
   <section id="drittland">
-    <h2>10. Weitergabe und Drittlandübermittlungen</h2>
-    <p>Durch die Einbindung von Cloud- und CDN-Infrastrukturen (z. B. Cloudflare, jsDelivr, Discord, Google Fonts, IMG.LY) kann eine Datenverarbeitung auch auf Servern außerhalb des Europäischen Wirtschaftsraums (insbesondere in den USA) stattfinden. Für US-Anbieter, die unter dem EU-U.S. Data Privacy Framework zertifiziert sind, besteht ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO.</p>
+    <h2>15. Weitergabe und Drittlandübermittlungen</h2>
+    <p>Durch die Einbindung von Cloud- und CDN-Infrastrukturen (z. B. Cloudflare, jsDelivr, cdnjs, Discord, Google Fonts, IMG.LY) kann eine Datenverarbeitung auch auf Servern außerhalb des Europäischen Wirtschaftsraums (insbesondere in den USA) stattfinden. Für US-Anbieter, die unter dem EU-U.S. Data Privacy Framework zertifiziert sind, besteht ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO.</p>
   </section>
   <section id="rechte">
-    <h2>11. Deine Rechte als betroffene Person</h2>
+    <h2>16. Deine Rechte als betroffene Person</h2>
     <p>Du hast im Rahmen der gesetzlichen Voraussetzungen jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Zudem besteht ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO). Die für Niedersachsen zuständige Aufsichtsbehörde ist der Landesbeauftragte für den Datenschutz Niedersachsen (Prinzenstraße 5, 30159 Hannover).</p>
   </section>
   <section id="aenderungen">
-    <h2>12. Änderungen dieser Datenschutzerklärung</h2>
+    <h2>17. Änderungen dieser Datenschutzerklärung</h2>
     <p>Diese Datenschutzerklärung wird angepasst, wenn sich die eingesetzten Dienste, technischen Schnittstellen oder rechtlichen Rahmenbedingungen ändern.</p>
   </section>
   </main>
