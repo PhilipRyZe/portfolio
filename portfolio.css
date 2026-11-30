@@ -1054,6 +1054,31 @@ button:hover {
     margin-bottom: 0;
 }
 
+.legal-page section {
+    scroll-margin-top: 1rem;
+}
+
+.legal-page section h3 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.legal-page section h3:first-of-type {
+    margin-top: 0;
+}
+
+.legal-toc {
+    margin: 0 0 0.75rem;
+    padding-left: 1.25rem;
+    color: var(--ink-soft);
+}
+
+.legal-toc li {
+    margin-bottom: 0.25rem;
+}
+
 .legal-page code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9em;

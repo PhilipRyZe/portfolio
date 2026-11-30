@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, nofollow">
   <title>Datenschutz – Philip Janßen</title>
   <link rel="icon" href="Logo_PJ.png">
-  <link rel="stylesheet" href="portfolio.css?v=9">
+  <link rel="stylesheet" href="portfolio.css?v=10">
 </head>
 <body>
   <script>try { if (localStorage.getItem('darkmode') === 'true') document.body.classList.add('dark-mode'); } catch (e) {}</script>
   <main class="legal-page">
     <a class="legal-back" href="index.html">← Zurück zum Portfolio</a>
     <h1>Datenschutzerklärung</h1>
-  <p class="legal-stand"><strong>Stand: 30. November 2026</strong></p>
+    <p class="legal-stand"><strong>Stand: 30. November 2026</strong></p>
 
-  <section>
+  <section id="verantwortlicher">
     <h2>1. Verantwortlicher</h2>
     <p>
       Philip Janßen<br>
@@ -23,71 +23,109 @@
       26180 Rastede<br>
       E-Mail: <a href="mailto:philipjanssen@web.de">philipjanssen@web.de</a>
     </p>
+    <p>Das <a href="impressum.html">Impressum</a> findest du hier.</p>
   </section>
-
-  <section>
-    <h2>2. Hosting und Server-Protokolle</h2>
-    <p>Beim Aufruf der Website verarbeitet der Hosting-Anbieter (Cloudflare Pages / Cloudflare, Inc.) technisch erforderliche Verbindungsdaten (insbesondere IP-Adresse, Zeitpunkt, angeforderte Ressource sowie Angaben zu Browser und Betriebssystem), um die Website auszuliefern und Angriffe bzw. Störungen abzuwehren. Der Quellcode des Projekts wird über GitHub verwaltet. Die Speicherdauer der Server-Protokolle richtet sich nach den Sicherheits- und Systemvorgaben des Hosting-Anbieters.</p>
+  <section id="uebersicht">
+    <h2>2. Geltungsbereich und Übersicht</h2>
+    <p>Diese Datenschutzerklärung gilt für das Portfolio unter <code>pjanssen.cc</code> und für die folgenden Projekt-Websites des Verantwortlichen. Springe direkt zu dem Dienst, den du genutzt hast:</p>
+    <ul class="legal-toc">
+      <li><a href="#portfolio">Portfolio</a> (<code>pjanssen.cc</code>)</li>
+      <li><a href="#uploader">Datei-Uploader</a> (<code>upload.pjanssen.cc</code>)</li>
+      <li><a href="#shortener">URL-Shortener</a> (<code>url-shortener.pjanssen.cc</code>)</li>
+      <li><a href="#umfragen">Umfrage-Tool</a> (<code>umfrage.pjanssen.cc</code>)</li>
+      <li><a href="#bilder">Bild-Tools</a> (<code>bilder.pjanssen.cc</code>)</li>
+    </ul>
+    <p>Die Abschnitte ab <a href="#rechtsgrundlagen">Rechtsgrundlagen</a> gelten für alle genannten Websites.</p>
   </section>
-
-  <section>
-    <h2>3. Cloudflare-Worker und eigene API-Schnittstellen</h2>
+  <section id="hosting">
+    <h2>3. Hosting und Server-Protokolle (alle Websites)</h2>
+    <p>Beim Aufruf einer der genannten Websites verarbeitet der Hosting-Anbieter (Cloudflare Pages bzw. Workers / Cloudflare, Inc.) technisch erforderliche Verbindungsdaten (insbesondere IP-Adresse, Zeitpunkt, angeforderte Ressource sowie Angaben zu Browser und Betriebssystem), um die Websites auszuliefern und Angriffe bzw. Störungen abzuwehren. Der Quellcode der Projekte wird über GitHub verwaltet. Die Speicherdauer der Server-Protokolle richtet sich nach den Sicherheits- und Systemvorgaben des Hosting-Anbieters.</p>
+  </section>
+  <section id="portfolio">
+    <h2>4. Portfolio (pjanssen.cc)</h2>
+    <h3>Cloudflare-Worker und eigene API-Schnittstellen</h3>
     <p>Die Website kommuniziert mit den folgenden eigenen Subdomains bzw. API-Endpunkten auf Basis von Cloudflare Workers: <code>likes.pjanssen.cc</code>, <code>comments.pjanssen.cc</code>, <code>zaehler.pjanssen.cc</code> und <code>discord-spiele.philipjanssen.workers.dev</code>. Beim Aufruf dieser Dienste werden technisch notwendige Verbindungsdaten (einschließlich der IP-Adresse) an Cloudflare übermittelt, um die Anfrage auszuführen und die Infrastruktur vor Missbrauch zu schützen.</p>
-  </section>
-
-  <section>
-    <h2>4. Besucherzähler</h2>
+    <h3>Besucherzähler</h3>
     <p>Beim Aufruf der Portfolio-Seite wird der Besucherzähler unter <code>zaehler.pjanssen.cc</code> kontaktiert. Dabei wird je nach lokal gespeichertem Tagesstatus ein Zählaufruf an den Worker gesendet oder der aktuelle Zählerstand abgerufen. Im Browser wird im <code>localStorage</code> unter dem Schlüssel <code>besuch-gezaehlt</code> das Datum des letzten Zählaufrufs gespeichert, damit derselbe Browser grundsätzlich nur einmal pro Kalendertag gezählt wird.</p>
     <p>Der Cloudflare-Worker speichert in einem Durable Object die Gesamtzahl sowie die Tageszahl für das jeweilige Datum. Die Live-Anzeige zählt aktive WebSocket-Verbindungen und stellt keine Identifikation einzelner Personen dar. Der Worker selbst speichert keine IP-Adressen in seinem Durable-Object-Speicher. Unabhängig davon verarbeitet Cloudflare als Infrastruktur-Anbieter technisch notwendige Verbindungsdaten.</p>
-  </section>
-
-  <section>
-    <h2>5. Likes</h2>
+    <h3>Likes</h3>
     <p>Beim Laden und Betätigen der Like-Funktion wird <code>likes.pjanssen.cc</code> aufgerufen. Der Worker liest den von Cloudflare bereitgestellten IP-Header, bildet daraus serverseitig einen SHA-256-Hash und verwendet diesen Hash, um Mehrfach-Likes zu begrenzen. Die rohe IP-Adresse wird nicht im KV-Speicher abgelegt; es wird ausschließlich der kryptografische Hash als Besucherkennung gespeichert, bis dieser manuell oder turnusmäßig bereinigt wird.</p>
-  </section>
-
-  <section>
-    <h2>6. Kommentare</h2>
+    <h3>Kommentare</h3>
     <p>Beim Abrufen der Kommentare werden gespeicherte Beiträge von <code>comments.pjanssen.cc</code> geladen. Beim Absenden eines Kommentars werden der eingegebene Name (oder „Anonym“), der Kommentartext und ein Zeitstempel an diesen Dienst übertragen und gespeichert. Der Speicherbestand ist technisch auf die letzten 200 Kommentare begrenzt; ältere Einträge werden automatisch überschrieben. Bitte veröffentliche keine sensiblen oder vertraulichen Informationen in Kommentaren, da diese öffentlich sichtbar sind.</p>
-  </section>
-
-  <section>
-    <h2>7. Discord-Status und externe Discord-Dienste</h2>
+    <h3>Discord-Status und externe Discord-Dienste</h3>
     <p>Die Portfolio-Seite fragt automatisch öffentliche Discord-Schnittstellen unter <code>discord.com</code> ab. Bei Verfügbarkeit werden außerdem Informationen und ein Server-Icon von <code>cdn.discordapp.com</code> geladen. Hierbei wird eine Verbindung zu Discord hergestellt und deine IP-Adresse an Discord übermittelt. Die Discord-Statistik wird zusätzlich über einen Cloudflare-Worker geladen. Weitere Informationen findest du in der Datenschutzerklärung von Discord.</p>
-  </section>
-
-  <section>
-    <h2>8. Externe Ressourcen (CDN)</h2>
+    <h3>Externe Ressourcen (CDN)</h3>
     <p>Die Website lädt Icons (Font Awesome) über <code>cdnjs.cloudflare.com</code> sowie die Confetti-Bibliothek über <code>cdn.jsdelivr.net</code>. Beim Laden dieser Dateien wird eine Verbindung zu den jeweiligen CDN-Anbietern hergestellt, wobei insbesondere deine IP-Adresse und Browserinformationen übertragen werden. Die verwendete Schriftart „Manrope“ wird dagegen lokal von dieser Website geladen, sodass hierbei keine Verbindung zu Drittanbietern entsteht.</p>
-  </section>
-
-  <section>
-    <h2>9. Externe Links zu anderen Websites</h2>
-    <p>Das Portfolio enthält Links zu externen Websites und Diensten (darunter eigene Projekt-Websites, soziale Netzwerke und Discord). Ein gewöhnlicher HTML-Link überträgt beim bloßen Aufruf dieser Seite noch keine Daten an die Zielseite. Erst wenn du einen solchen Link anklickst, wird eine Verbindung hergestellt und der jeweilige Anbieter erhält deine IP-Adresse sowie technische Zugriffsdaten. Ab diesem Zeitpunkt ist der Betreiber der verlinkten Seite für die Datenverarbeitung verantwortlich.</p>
-  </section>
-
-  <section>
-    <h2>10. Lokaler Speicher im Browser (Local Storage)</h2>
+    <h3>Externe Links zu anderen Websites</h3>
+    <p>Das Portfolio enthält Links zu externen Websites und Diensten (darunter die eigenen Projekt-Websites, soziale Netzwerke und Discord). Ein gewöhnlicher HTML-Link überträgt beim bloßen Aufruf dieser Seite noch keine Daten an die Zielseite. Erst wenn du einen solchen Link anklickst, wird eine Verbindung hergestellt und der jeweilige Anbieter erhält deine IP-Adresse sowie technische Zugriffsdaten. Bei fremden Anbietern ist ab diesem Zeitpunkt der Betreiber der verlinkten Seite für die Datenverarbeitung verantwortlich. Für die eigenen Projekt-Websites gelten die Abschnitte weiter unten.</p>
+    <h3>Lokaler Speicher im Browser (Local Storage)</h3>
     <p>Die Website verwendet den <code>localStorage</code> deines Browsers, um Komfortfunktionen wie die Dark-Mode-Einstellung, den Snake-Highscore und den Tagesstatus des Besucherzählers auf deinem Endgerät zu speichern. Diese Daten werden nicht automatisch an den Websitebetreiber übertragen. Du kannst diese Einträge jederzeit über die Einstellungen deines Browsers löschen. Die Speicherung erfolgt gemäß § 25 Abs. 2 Nr. 2 TDDDG, da sie für die bereitgestellten Funktionen technisch erforderlich ist.</p>
   </section>
-
-  <section>
-    <h2>11. Rechtsgrundlagen der Verarbeitung</h2>
-    <p>Soweit technisch erforderliche Verbindungsdaten zur Auslieferung, Sicherheit und Missbrauchsabwehr (inkl. Besucherzähler, Like-Schutz und CDNs) verarbeitet werden, erfolgt dies auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Betrieb der Website). Die Verarbeitung von Daten im Rahmen der Kommentarfunktion erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO zur Bereitstellung der von dir aktiv genutzten Funktion.</p>
+  <section id="uploader">
+    <h2>5. Datei-Uploader (upload.pjanssen.cc)</h2>
+    <h3>Betrieb</h3>
+    <p>Die Seite (<code>upload.pjanssen.cc</code>) und die Schnittstelle (<code>files.pjanssen.cc</code>, ein Cloudflare Worker) laufen bei Cloudflare. Der Worker selbst speichert keine IP-Adressen. Technisch erforderliche Verbindungsdaten verarbeitet Cloudflare wie unter Punkt 3 beschrieben.</p>
+    <h3>Hochladen von Dateien</h3>
+    <p>Wenn du eine Datei hochlädst, wird sie in kleinen Teilen an den Worker übertragen und in einem Cloudflare-R2-Speicher abgelegt. Zusätzlich werden in einem Cloudflare-KV-Speicher folgende Angaben gespeichert: ein zufällig erzeugter Code, der ursprüngliche Dateiname, die Dateigröße, der Dateityp, der Zeitpunkt des Uploads und der Zeitpunkt des Ablaufs. Es gibt kein Konto und keine Namenseingabe.</p>
+    <p>Du wählst selbst, ob der Link nach 12 oder 24 Stunden abläuft. Nach Ablauf kann die Datei nicht mehr heruntergeladen werden und wird automatisch aus dem Speicher gelöscht (die Löschung läuft regelmäßig, zum Beispiel stündlich). Abgebrochene oder nicht abgeschlossene Uploads werden ebenfalls entfernt.</p>
+    <p>Bitte lade keine Dateien mit sensiblen personenbezogenen Daten Dritter hoch, wenn du dafür keine Rechtsgrundlage hast, und keine rechtswidrigen Inhalte.</p>
+    <h3>Herunterladen über einen Link</h3>
+    <p>Jede Person, die den Link kennt, kann die Datei bis zum Ablauf herunterladen. Der Link ist die einzige Zugriffsschranke, teile ihn deshalb nur mit den Personen, die die Datei erhalten sollen.</p>
+    <h3>Speicherstand-Anzeige und Verwaltung</h3>
+    <p>Auf der Startseite wird der aktuell belegte Speicher als Gesamtwert angezeigt. Darin sind keine personenbezogenen Daten enthalten. Der Betreiber kann über eine passwortgeschützte Verwaltungsseite die Liste der gespeicherten Dateien (Name, Größe, Ablauf) einsehen und Dateien löschen, zum Beispiel bei Missbrauch. Dabei wird der Verwaltungsschlüssel nur für die Dauer der Browser-Sitzung im <code>sessionStorage</code> des Betreiber-Browsers gehalten (§ 25 Abs. 2 Nr. 2 TDDDG). Besucher der Startseite sind davon nicht betroffen, dort werden keine Cookies oder Daten im Browser-Speicher abgelegt.</p>
+    <h3>Schriftart (Google Fonts)</h3>
+    <p>Die Schriftart „Huninn“ wird beim Aufruf von Google Fonts (<code>fonts.googleapis.com</code> und <code>fonts.gstatic.com</code>, Google Ireland Limited bzw. Google LLC) geladen. Dabei wird eine Verbindung zu Google hergestellt und deine IP-Adresse sowie Browserinformationen werden an Google übermittelt. Weitere Informationen findest du in der Datenschutzerklärung von Google.</p>
   </section>
-
-  <section>
-    <h2>12. Weitergabe und Drittlandübermittlungen</h2>
-    <p>Durch die Einbindung von Cloud- und CDN-Infrastrukturen (z. B. Cloudflare, jsDelivr, Discord) kann eine Datenverarbeitung auch auf Servern außerhalb des Europäischen Wirtschaftsraums (insbesondere in den USA) stattfinden. Für US-Anbieter, die unter dem EU-U.S. Data Privacy Framework zertifiziert sind, besteht ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO.</p>
+  <section id="shortener">
+    <h2>6. URL-Shortener (url-shortener.pjanssen.cc)</h2>
+    <h3>Betrieb</h3>
+    <p>Die Seite und die zugehörige Schnittstelle (<code>url.pjanssen.cc</code>, ein Cloudflare Worker) laufen bei Cloudflare. Technisch erforderliche Verbindungsdaten verarbeitet Cloudflare wie unter Punkt 3 beschrieben.</p>
+    <h3>Kürzen von Links</h3>
+    <p>Wenn du eine URL kürzt, wird sie an <code>url.pjanssen.cc</code> übertragen. Gespeichert werden die eingegebene Ziel-URL und der dazu erzeugte Kurzcode. Es gibt kein Konto und keine Namenseingabe. Die Daten bleiben gespeichert, solange der Kurzlink besteht.</p>
+    <p>Bitte gib keine URLs ein, die persönliche Daten, Zugangsdaten oder geheime Token enthalten, da jeder, der den Kurzlink kennt, zur Ziel-URL weitergeleitet wird.</p>
+    <h3>Aufruf eines Kurzlinks</h3>
+    <p>Beim Aufruf eines Kurzlinks wird deine Anfrage von Cloudflare verarbeitet und du wirst zur gespeicherten Ziel-URL weitergeleitet. Ab der Weiterleitung ist der Betreiber der Zielseite für die dortige Datenverarbeitung verantwortlich.</p>
+    <h3>Schriftart (Google Fonts)</h3>
+    <p>Die Schriftart „Huninn“ wird beim Aufruf von Google Fonts (<code>fonts.googleapis.com</code> und <code>fonts.gstatic.com</code>, Google Ireland Limited bzw. Google LLC) geladen. Dabei wird eine Verbindung zu Google hergestellt und deine IP-Adresse sowie Browserinformationen werden an Google übermittelt. Weitere Informationen findest du in der Datenschutzerklärung von Google.</p>
   </section>
-
-  <section>
-    <h2>13. Deine Rechte als betroffene Person</h2>
+  <section id="umfragen">
+    <h2>7. Umfrage-Tool (umfrage.pjanssen.cc)</h2>
+    <h3>Betrieb</h3>
+    <p>Die Seite und die zugehörige Schnittstelle laufen bei Cloudflare (Cloudflare Workers). Die Seite lädt außerdem ihr Stylesheet und das Logo von <code>pjanssen.cc</code>, ebenfalls ein Angebot des Verantwortlichen bei Cloudflare.</p>
+    <h3>Ansehen von Umfragen und Abstimmen</h3>
+    <p>Beim Abstimmen wird deine gewählte Option an die Schnittstelle übertragen und die Stimmenzahl der Option um eins erhöht. Es werden kein Name, keine E-Mail-Adresse und kein Konto abgefragt. Gespeichert wird pro Umfrage: die Frage, die Antwortoptionen, die Stimmenzahlen, der Erstellungs- und der Endzeitpunkt.</p>
+    <h3>Schutz vor Mehrfachabstimmung</h3>
+    <p>Bei Umfragen, bei denen der Schutz aktiviert ist, wird aus deiner IP-Adresse, der Umfrage-ID und einem geheimen Schlüssel des Betreibers serverseitig ein SHA-256-Hash gebildet. Davon wird ein gekürzter Wert gespeichert, um mehrfaches Abstimmen von derselben Verbindung zu verhindern. Die IP-Adresse selbst wird nicht gespeichert. Die Hashwerte werden nie veröffentlicht oder ausgeliefert und sind pro Umfrage verschieden. Bei Umfragen, bei denen der Schutz deaktiviert wurde, wird kein solcher Wert gespeichert.</p>
+    <h3>Speicherdauer</h3>
+    <p>Umfragen mit Laufzeit bleiben nach ihrem Ende noch 7 Tage mit Ergebnis sichtbar und werden danach automatisch gelöscht. Umfragen ohne Ablauf bleiben bis zu ihrer Löschung durch den Betreiber gespeichert.</p>
+    <h3>Lokaler Speicher im Browser</h3>
+    <p>Nach dem Abstimmen wird in deinem Browser im <code>localStorage</code> unter dem Schlüssel <code>umfrage-stimme-&lt;ID&gt;</code> gespeichert, welche Option du gewählt hast, damit dir das Ergebnis statt des Abstimmungsformulars angezeigt werden kann. Außerdem wird eine Dark-Mode-Einstellung (<code>darkmode</code>) gelesen, falls vorhanden. Diese Daten werden nicht an den Betreiber übertragen und können jederzeit über die Browsereinstellungen gelöscht werden. Auf der Seite zum Erstellen von Umfragen (nur für den Betreiber) wird das Admin-Token für die Dauer der Browser-Sitzung im <code>sessionStorage</code> gehalten. Die Speicherung erfolgt gemäß § 25 Abs. 2 Nr. 2 TDDDG, da sie für die bereitgestellten Funktionen technisch erforderlich ist.</p>
+  </section>
+  <section id="bilder">
+    <h2>8. Bild-Tools (bilder.pjanssen.cc)</h2>
+    <h3>Betrieb</h3>
+    <p>Die Seite wird über Cloudflare (Workers mit statischen Dateien) ausgeliefert. Technisch erforderliche Verbindungsdaten verarbeitet Cloudflare wie unter Punkt 3 beschrieben.</p>
+    <h3>Verarbeitung deiner Bilder</h3>
+    <p>Das Komprimieren und das Entfernen von Hintergründen laufen vollständig in deinem Browser. Deine Bilder werden nicht an den Betreiber oder an Dritte hochgeladen und nicht auf einem Server gespeichert.</p>
+    <h3>KI-Modell des Hintergrund-Entferners (IMG.LY)</h3>
+    <p>Für das Entfernen von Hintergründen wird die Bibliothek <code>@imgly/background-removal</code> verwendet. Beim ersten Nutzen dieser Funktion lädt dein Browser das KI-Modell von <code>staticimgly.com</code> (IMG.LY) herunter. Dabei wird eine Verbindung zu diesem Anbieter hergestellt und deine IP-Adresse sowie Browserinformationen werden übertragen. Das Modell wird anschließend in deinem Browser zwischengespeichert, sodass es bei weiteren Nutzungen nicht erneut geladen werden muss. Das Zwischengespeicherte kannst du jederzeit über die Browsereinstellungen löschen. Wenn du die Funktion nicht nutzt, findet diese Verbindung nicht statt.</p>
+    <h3>Lokaler Speicher im Browser</h3>
+    <p>Wenn du den Dark Mode umschaltest, wird deine Einstellung im <code>localStorage</code> deines Browsers unter dem Schlüssel <code>bilder-dark</code> gespeichert. Diese Daten werden nicht an den Betreiber übertragen und können jederzeit über die Browsereinstellungen gelöscht werden. Die Speicherung erfolgt gemäß § 25 Abs. 2 Nr. 2 TDDDG, da sie für die von dir gewählte Funktion technisch erforderlich ist.</p>
+  </section>
+  <section id="rechtsgrundlagen">
+    <h2>9. Rechtsgrundlagen der Verarbeitung</h2>
+    <p>Soweit technisch erforderliche Verbindungsdaten zur Auslieferung, Sicherheit und Missbrauchsabwehr (inkl. Besucherzähler, Like-Schutz, Schutz vor Mehrfachabstimmung und CDNs) verarbeitet werden, erfolgt dies auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Betrieb der Websites). Die Verarbeitung von Daten im Rahmen der Kommentarfunktion, des Datei-Uploaders, des URL-Shorteners und der Umfragen erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO zur Bereitstellung der von dir aktiv genutzten Funktion. Das Laden des KI-Modells bei den Bild-Tools erfolgt auf derselben Grundlage, da es für die von dir ausgewählte Funktion erforderlich ist.</p>
+  </section>
+  <section id="drittland">
+    <h2>10. Weitergabe und Drittlandübermittlungen</h2>
+    <p>Durch die Einbindung von Cloud- und CDN-Infrastrukturen (z. B. Cloudflare, jsDelivr, Discord, Google Fonts, IMG.LY) kann eine Datenverarbeitung auch auf Servern außerhalb des Europäischen Wirtschaftsraums (insbesondere in den USA) stattfinden. Für US-Anbieter, die unter dem EU-U.S. Data Privacy Framework zertifiziert sind, besteht ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO.</p>
+  </section>
+  <section id="rechte">
+    <h2>11. Deine Rechte als betroffene Person</h2>
     <p>Du hast im Rahmen der gesetzlichen Voraussetzungen jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Zudem besteht ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO). Die für Niedersachsen zuständige Aufsichtsbehörde ist der Landesbeauftragte für den Datenschutz Niedersachsen (Prinzenstraße 5, 30159 Hannover).</p>
   </section>
-
-  <section>
-    <h2>14. Änderungen dieser Datenschutzerklärung</h2>
+  <section id="aenderungen">
+    <h2>12. Änderungen dieser Datenschutzerklärung</h2>
     <p>Diese Datenschutzerklärung wird angepasst, wenn sich die eingesetzten Dienste, technischen Schnittstellen oder rechtlichen Rahmenbedingungen ändern.</p>
   </section>
   </main>
