@@ -1190,3 +1190,63 @@ button:hover {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ---------- Lautstärkeregler (erscheint unter den Icons, sobald Ton läuft) ---------- */
+
+.lautstaerke {
+    position: absolute;
+    top: 4.6rem; /* direkt unter der Icon-Leiste */
+    right: 1rem;
+    transform: translateY(-6px);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem 0.45rem 0.5rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-pop);
+    z-index: 60;
+    opacity: 0;
+    transition: opacity 0.18s ease, transform 0.18s ease, background 0.3s ease;
+}
+
+.lautstaerke.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lautstaerke[hidden] { display: none; }
+
+@media (max-width: 560px) {
+    .lautstaerke { top: 4rem; right: 0.5rem; }
+}
+
+.laut-knopf {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.laut-knopf:hover { color: var(--accent); }
+
+.lautstaerke input[type="range"] {
+    width: min(40vw, 9rem);
+    accent-color: var(--accent);
+}
+
+.laut-wert {
+    min-width: 2.6rem;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
